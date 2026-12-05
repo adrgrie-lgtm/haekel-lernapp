@@ -9,10 +9,17 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script>
+      window.addEventListener("error", function (e) {
+        var d = document.getElementById("err");
+        if (d) { d.style.display = "block"; d.textContent = "Fehler: " + (e.message || e.type); }
+      });
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="err" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:#fee2e2;color:#991b1b;font:13px/1.4 monospace;padding:8px 10px;word-break:break-all;"></div>
+    <div id="root"><div style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px;color:#a3a3a3">🧶 Lädt …</div></div>
     <script type="text/babel" data-presets="react">
       const { useEffect, useState } = React;
 
@@ -399,8 +406,13 @@ function App() {
     </div>
   );
 }
-      const root = ReactDOM.createRoot(document.getElementById("root"));
-      root.render(React.createElement(App));
+      try {
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(React.createElement(App));
+      } catch (err) {
+        var d = document.getElementById("err");
+        if (d) { d.style.display = "block"; d.textContent = "Render-Fehler: " + err.message; }
+      }
     </script>
   </body>
 </html>
